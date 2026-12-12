@@ -101,16 +101,20 @@
   <div id="githubGuideModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
-        <h3 class="text-lg font-extrabold text-scoutNavy">ربط الموقع السحابي وتجهيز ملف GitHub</h3>
+        <h3 class="text-lg font-extrabold text-scoutNavy">إعدادات الربط السحابي (Firebase) و GitHub</h3>
         <button id="closeGithubGuideBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
       </div>
 
       <div class="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
-        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
-          <h4 class="font-extrabold text-amber-950 mb-1.5">1. الصق كود إعدادات Firebase هنا:</h4>
-          <p class="mb-2">
-            انسخ كود <code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">firebaseConfig</code> من مشروعك المجاني على Firebase والصقه في المربع ده:
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-emerald-950">
+          <h4 class="font-extrabold mb-1">✅ تم تضمين إعدادات مشروعك (scout-certificate) في الكود!</h4>
+          <p>
+            ارفع هذا الملف باسم <code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">index.html</code> على GitHub، وتأكد من إضافة <code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">github.io</code> داخل <strong>Authentication ← Settings ← Authorized domains</strong> في Firebase.
           </p>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+          <h4 class="font-extrabold text-amber-950 mb-1.5">تغيير إعدادات Firebase (اختياري):</h4>
           <textarea id="cloudConfigInput" rows="5" placeholder='const firebaseConfig = {&#10;  apiKey: "...",&#10;  authDomain: "...",&#10;  projectId: "...",&#10;  appId: "..."&#10;};' class="w-full p-2.5 rounded-xl border border-amber-300 bg-white font-mono text-xs text-left mb-3" dir="ltr"></textarea>
           <div class="flex flex-wrap gap-2">
             <button id="connectCustomCloudBtn" type="button" class="px-4 py-2.5 rounded-xl bg-scoutNavy hover:bg-slate-800 text-white font-bold text-xs transition">
@@ -120,16 +124,6 @@
               ⬇️ تحميل ملف index.html جاهز للرفع على GitHub
             </button>
           </div>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <h4 class="font-extrabold text-scoutNavy mb-1.5">2. خطوات سريعة لإنشاء المشروع المجاني على Firebase:</h4>
-          <ol class="list-decimal list-inside space-y-1">
-            <li>ادخل على <code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">console.firebase.google.com</code> واعمل مشروع جديد مجاني.</li>
-            <li>من القائمة الجانبية: <strong>Build ← Firestore Database</strong> ← اضغط <strong>Create database</strong> واختر <strong>Start in test mode</strong>.</li>
-            <li>من القائمة الجانبية: <strong>Build ← Authentication</strong> ← اضغط <strong>Get started</strong> وفعّل <strong>Anonymous</strong>.</li>
-            <li>افتح <strong>Project Settings</strong> (علامة الترس ⚙️) ← انزل لـ <strong>Your apps</strong> واضغط <code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">&lt;/&gt;</code> وانسخ كود <code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">firebaseConfig</code> والصقه فوق.</li>
-          </ol>
         </div>
       </div>
 
@@ -243,11 +237,11 @@
       <!-- Cloud Sync Warning Banner (shown only if hosted externally without cloud config) -->
       <div id="offlineSyncBanner" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div class="text-xs sm:text-sm text-amber-950">
-          <strong class="font-extrabold block mb-0.5">⚠️ تنبيه: الربط السحابي غير مفعّل حالياً على هذا الرابط</strong>
-          <span>لكي تصل أسماء الشباب من موبايلاتهم إليك وتُحفظ شهادتك الجديدة بعد الريفريش، الصق إعدادات Firebase من زر "تفعيل الربط الآن".</span>
+          <strong class="font-extrabold block mb-0.5">⚠️ تنبيه: جاري الاتصال بالسحابة...</strong>
+          <span>تأكد من إضافة <code class="bg-white px-1 rounded">github.io</code> في Firebase Authentication ← Authorized domains إذا لم يتصل تلقائياً.</span>
         </div>
         <button id="bannerOpenGithubBtn" type="button" class="px-4 py-2 rounded-xl bg-scoutNavy text-white font-bold text-xs shrink-0 hover:bg-slate-800 transition">
-          تفعيل الربط الآن
+          إعدادات الربط
         </button>
       </div>
 
@@ -515,9 +509,17 @@
     import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================================
-    // إعدادات الربط السحابي عند الرفع على GitHub Pages:
+    // إعدادات الربط السحابي الخاصة بمشروعك (scout-certificate):
     // =========================================================================
-    const GITHUB_CLOUD_CONFIG = null;
+    const GITHUB_CLOUD_CONFIG = {
+      apiKey: "AIzaSyD1AHhsK55faD7LhGKkjr6fcIf8Qph1UJg",
+      authDomain: "scout-certificate.firebaseapp.com",
+      projectId: "scout-certificate",
+      storageBucket: "scout-certificate.firebasestorage.app",
+      messagingSenderId: "1072166961574",
+      appId: "1:1072166961574:web:fb945055a4667f35674f67",
+      measurementId: "G-ZK3VBKYFCM"
+    };
 
     // ==================== STATE MANAGEMENT ====================
     let scouts = [];
@@ -814,7 +816,7 @@
           syncChannel.postMessage({ type: 'TEMPLATE_SAVED', templateData: payload });
         }
         markTemplateUnsaved(false);
-        showToast('فعّل الربط السحابي (Firebase) أولاً لكي يُحفظ تصميم الشهادة بشكل دائم على GitHub', 'info');
+        showToast('تأكد من رفع الملف على GitHub وإضافة github.io في Authorized domains', 'info');
       }
     }
 
@@ -897,7 +899,9 @@
           (err) => console.warn('Template listener:', err)
         );
       } catch (err) {
-        console.warn('Standalone mode active:', err);
+        console.warn('Cloud connection warning:', err);
+        const banner = document.getElementById('offlineSyncBanner');
+        if (banner) banner.classList.remove('hidden');
       }
     }
 
@@ -1678,13 +1682,10 @@
       try {
         const raw = document.getElementById('cloudConfigInput').value.trim();
         const parsed = parseFirebaseConfigInput(raw);
-        if (!parsed || !parsed.apiKey || !parsed.projectId) {
-          showToast('الصق كود إعدادات Firebase في المربع أعلاه أولاً', 'error');
-          return;
-        }
+        const configToEmbed = parsed && parsed.apiKey ? parsed : GITHUB_CLOUD_CONFIG;
         const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML.replace(
-          'const GITHUB_CLOUD_CONFIG = null;',
-          `const GITHUB_CLOUD_CONFIG = ${JSON.stringify(parsed)};`
+          /const GITHUB_CLOUD_CONFIG = \{[\s\S]*?\};/,
+          `const GITHUB_CLOUD_CONFIG = ${JSON.stringify(configToEmbed)};`
         );
         const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
@@ -1695,7 +1696,7 @@
         URL.revokeObjectURL(url);
         showToast('تم تحميل ملف index.html جاهزاً للرفع على GitHub!');
       } catch (e) {
-        showToast('تأكد من لصق كود إعدادات Firebase صحيح أولاً', 'error');
+        showToast('حدث خطأ أثناء تجهيز الملف', 'error');
       }
     });
 
