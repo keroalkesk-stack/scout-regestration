@@ -49,8 +49,8 @@
       <h3 id="confirmTitle" class="text-lg font-bold text-slate-900 mb-1">تأكيد الإجراء</h3>
       <p id="confirmMessage" class="text-sm text-slate-600 mb-5">هل أنت متأكد؟</p>
       <div class="flex gap-3 justify-center">
-        <button id="confirmCancelBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">إلغاء</button>
-        <button id="confirmOkBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition">نعم، نفّذ</button>
+        <button id="confirmCancelBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">إلغاء</button>
+        <button id="confirmOkBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition">نعم، نفّذ</button>
       </div>
     </div>
   </div>
@@ -60,7 +60,7 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-lg font-extrabold text-scoutNavy">تعديل بيانات المسجّل</h3>
-        <button id="closeEditModalBtn" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+        <button id="closeEditModalBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
       </div>
       <div class="space-y-4">
         <div>
@@ -72,8 +72,8 @@
           <input type="text" id="editGroupInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-scoutGold outline-none text-sm" />
         </div>
         <div class="flex gap-3 pt-2">
-          <button id="saveEditNameBtn" class="flex-1 py-2.5 rounded-xl bg-scoutNavy hover:bg-slate-800 text-white font-bold text-sm transition">حفظ التعديل</button>
-          <button id="cancelEditNameBtn" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">إلغاء</button>
+          <button id="saveEditNameBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-scoutNavy hover:bg-slate-800 text-white font-bold text-sm transition">حفظ التعديل</button>
+          <button id="cancelEditNameBtn" type="button" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">إلغاء</button>
         </div>
       </div>
     </div>
@@ -84,15 +84,15 @@
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-lg font-extrabold text-scoutNavy">إضافة أسماء مجمعة دفعة واحدة</h3>
-        <button id="closeBulkModalBtn" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+        <button id="closeBulkModalBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
       </div>
       <p class="text-xs sm:text-sm text-slate-600 mb-3 leading-relaxed">
         انسخ قائمة الأسماء من رسالة واتساب أو Excel أو Google Forms والصقها هنا (كل اسم في سطر منفصل):
       </p>
       <textarea id="bulkNamesInput" rows="7" placeholder="مثال:&#10;كيرلس مينا جرجس&#10;مارينا عماد فوزي&#10;بيشوي عادل شنودة" class="w-full p-3.5 rounded-xl border border-slate-300 focus:border-scoutGold focus:ring-2 focus:ring-scoutGold/30 outline-none text-sm leading-relaxed mb-4"></textarea>
       <div class="flex gap-3">
-        <button id="submitBulkNamesBtn" class="flex-1 py-3 px-4 rounded-xl bg-scoutNavy hover:bg-slate-800 text-white font-bold text-sm transition shadow-md">إضافة جميع الأسماء</button>
-        <button id="cancelBulkBtn" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">إلغاء</button>
+        <button id="submitBulkNamesBtn" type="button" class="flex-1 py-3 px-4 rounded-xl bg-scoutNavy hover:bg-slate-800 text-white font-bold text-sm transition shadow-md">إضافة جميع الأسماء</button>
+        <button id="cancelBulkBtn" type="button" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">إلغاء</button>
       </div>
     </div>
   </div>
@@ -101,35 +101,39 @@
   <div id="githubGuideModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
-        <h3 class="text-lg font-extrabold text-scoutNavy">إعداد الرفع على GitHub Pages وربط تسجيل الشباب</h3>
-        <button id="closeGithubGuideBtn" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+        <h3 class="text-lg font-extrabold text-scoutNavy">ربط الموقع السحابي وتجهيز ملف GitHub</h3>
+        <button id="closeGithubGuideBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
       </div>
 
       <div class="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <h4 class="font-extrabold text-scoutNavy mb-1.5">1. خطوات رفع الكود على GitHub مجاناً:</h4>
-          <ol class="list-decimal list-inside space-y-1">
-            <li>احفظ هذا الكود في ملف باسم <code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">index.html</code>.</li>
-            <li>افتح حسابك على <strong>GitHub</strong> وأنشئ Repository جديد (مثلاً باسم <code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">certificates</code>) واجعله <strong>Public</strong>.</li>
-            <li>ارفع ملف <code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">index.html</code> بداخله.</li>
-            <li>ادخل على <strong>Settings ← Pages</strong> واختر فرع <code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">main</code> ثم اضغط <strong>Save</strong>.</li>
-            <li>بعد دقيقة سيظهر رابط موقعك، ورابط تسجيل الشباب سيكون مضافاً لآخره <code class="bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded font-mono text-xs">#register</code>.</li>
-          </ol>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+          <h4 class="font-extrabold text-amber-950 mb-1.5">1. الصق كود إعدادات Firebase هنا:</h4>
+          <p class="mb-2">
+            انسخ كود <code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">firebaseConfig</code> من مشروعك المجاني على Firebase والصقه في المربع ده:
+          </p>
+          <textarea id="cloudConfigInput" rows="5" placeholder='const firebaseConfig = {&#10;  apiKey: "...",&#10;  authDomain: "...",&#10;  projectId: "...",&#10;  appId: "..."&#10;};' class="w-full p-2.5 rounded-xl border border-amber-300 bg-white font-mono text-xs text-left mb-3" dir="ltr"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="connectCustomCloudBtn" type="button" class="px-4 py-2.5 rounded-xl bg-scoutNavy hover:bg-slate-800 text-white font-bold text-xs transition">
+              تفعيل الربط الآن
+            </button>
+            <button id="downloadConfiguredHtmlBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition shadow">
+              ⬇️ تحميل ملف index.html جاهز للرفع على GitHub
+            </button>
+          </div>
         </div>
 
-        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
-          <h4 class="font-extrabold text-amber-950 mb-1.5">2. تفعيل المزامنة اللحظية بين موبايل الشباب وجهازك على GitHub:</h4>
-          <p class="mb-2">
-            لأن GitHub Pages استضافة مجانية بدون قاعدة بيانات مدمجة، لكي يظهر اسم كل شاب يسجل من موبايله عندك فوراً، الصق كود إعدادات مشروعك السحابي (Web App Config JSON) في متغير <code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">GITHUB_CLOUD_CONFIG</code> أعلى الكود أو جربه هنا مباشرة:
-          </p>
-          <textarea id="cloudConfigInput" rows="4" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "appId": "..."}' class="w-full p-2.5 rounded-xl border border-amber-300 bg-white font-mono text-xs text-left mb-2" dir="ltr"></textarea>
-          <button id="connectCustomCloudBtn" class="px-4 py-2 rounded-xl bg-scoutNavy hover:bg-slate-800 text-white font-bold text-xs transition">
-            تفعيل الربط السحابي الآن
-          </button>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <h4 class="font-extrabold text-scoutNavy mb-1.5">2. خطوات سريعة لإنشاء المشروع المجاني على Firebase:</h4>
+          <ol class="list-decimal list-inside space-y-1">
+            <li>ادخل على <code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">console.firebase.google.com</code> واعمل مشروع جديد مجاني.</li>
+            <li>من القائمة الجانبية: <strong>Build ← Firestore Database</strong> ← اضغط <strong>Create database</strong> واختر <strong>Start in test mode</strong>.</li>
+            <li>من القائمة الجانبية: <strong>Build ← Authentication</strong> ← اضغط <strong>Get started</strong> وفعّل <strong>Anonymous</strong>.</li>
+            <li>افتح <strong>Project Settings</strong> (علامة الترس ⚙️) ← انزل لـ <strong>Your apps</strong> واضغط <code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">&lt;/&gt;</code> وانسخ كود <code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">firebaseConfig</code> والصقه فوق.</li>
+          </ol>
         </div>
       </div>
 
-      <button id="doneGithubGuideBtn" class="mt-5 w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">إغلاق</button>
+      <button id="doneGithubGuideBtn" type="button" class="mt-5 w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">إغلاق</button>
     </div>
   </div>
 
@@ -148,10 +152,10 @@
 
       <!-- Mode Switcher Tabs -->
       <nav id="navTabs" class="flex items-center gap-2 bg-slate-900/60 p-1.5 rounded-xl border border-white/10 w-full sm:w-auto justify-center">
-        <button id="tabAdminBtn" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-scoutGold text-scoutNavy shadow">
+        <button id="tabAdminBtn" type="button" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-scoutGold text-scoutNavy shadow">
           لوحة التحكم والداش بورد (<span id="headerCountBadge">0</span>)
         </button>
-        <button id="tabRegisterBtn" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-200 hover:text-white">
+        <button id="tabRegisterBtn" type="button" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-200 hover:text-white">
           معاينة فورم الشباب
         </button>
       </nav>
@@ -226,7 +230,7 @@
           <h3 class="text-xl font-extrabold text-emerald-950 mb-1">تم تسجيل اسمك بنجاح!</h3>
           <p id="registeredSuccessName" class="text-base font-bold text-emerald-700 mb-2"></p>
           <p id="registeredSuccessTime" class="text-xs text-slate-500 mb-6"></p>
-          <button id="registerAnotherBtn" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-sm shadow-sm transition">
+          <button id="registerAnotherBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-sm shadow-sm transition">
             تسجيل اسم شخص آخر
           </button>
         </div>
@@ -235,6 +239,17 @@
 
     <!-- ==================== VIEW 2: LEADER DASHBOARD & CERTIFICATE STUDIO ==================== -->
     <section id="adminView" class="space-y-6">
+
+      <!-- Cloud Sync Warning Banner (shown only if hosted externally without cloud config) -->
+      <div id="offlineSyncBanner" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-amber-950">
+          <strong class="font-extrabold block mb-0.5">⚠️ تنبيه: الربط السحابي غير مفعّل حالياً على هذا الرابط</strong>
+          <span>لكي تصل أسماء الشباب من موبايلاتهم إليك وتُحفظ شهادتك الجديدة بعد الريفريش، الصق إعدادات Firebase من زر "تفعيل الربط الآن".</span>
+        </div>
+        <button id="bannerOpenGithubBtn" type="button" class="px-4 py-2 rounded-xl bg-scoutNavy text-white font-bold text-xs shrink-0 hover:bg-slate-800 transition">
+          تفعيل الربط الآن
+        </button>
+      </div>
 
       <!-- Top KPI Dashboard Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -292,13 +307,13 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button id="copyShareLinkBtn" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-scoutNavy hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition shadow-sm">
+          <button id="copyShareLinkBtn" type="button" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-scoutNavy hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition shadow-sm">
             نسخ الرابط
           </button>
-          <button id="whatsappShareBtn" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition shadow-sm">
+          <button id="whatsappShareBtn" type="button" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition shadow-sm">
             إرسال واتساب
           </button>
-          <button id="openGithubGuideBtn" class="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm transition">
+          <button id="openGithubGuideBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm transition">
             ⚙️ إعداد GitHub
           </button>
         </div>
@@ -309,33 +324,33 @@
 
         <!-- Left/Top: Template Uploader, Event Settings & Position Controls (5 cols) -->
         <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-5">
-          <div class="border-b border-slate-100 pb-3">
-            <h3 class="font-extrabold text-slate-900 text-base">1. إعداد قالب الشهادة والفعالية</h3>
-            <p class="text-xs text-slate-500 mt-0.5">استخدم تصميم شهادة سان جورج أو ارفع أي تصميم شهادة جديد لأي فعالية</p>
+          <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base">1. إعداد قالب الشهادة والفعالية</h3>
+              <p class="text-xs text-slate-500 mt-0.5">ارفع صورة شهادتك، اضبط مكان الاسم، ثم اضغط حفظ</p>
+            </div>
+            <span id="unsavedTemplateBadge" class="hidden px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-[11px] shrink-0">
+              ● غير محفوظ
+            </span>
           </div>
 
           <!-- Upload ANY Certificate Template -->
           <div class="bg-slate-50 border-2 border-dashed border-slate-300 hover:border-scoutGold rounded-2xl p-4 text-center transition">
-            <p class="text-xs font-bold text-slate-700 mb-2">عايز تستخدم شهادة تانية غير دي؟ ارفع صورتها هنا:</p>
+            <p class="text-xs font-bold text-slate-700 mb-2.5">عايز تستخدم شهادة تانية غير دي؟ ارفع صورتها هنا:</p>
             <div class="flex flex-wrap justify-center gap-2">
-              <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-scoutGold hover:bg-amber-500 text-scoutNavy font-extrabold text-xs transition shadow-sm">
-                <span>📂 رفع صورة شهادة جديدة (JPG / PNG)</span>
-                <input type="file" id="bgUploadInput" accept="image/*" class="hidden" />
-              </label>
-              <button id="resetBgBtn" class="hidden px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-100 transition">
+              <button type="button" id="triggerBgUploadBtn" class="px-4 py-2.5 rounded-xl bg-scoutGold hover:bg-amber-500 text-scoutNavy font-extrabold text-xs transition shadow-sm">
+                📂 رفع صورة شهادة جديدة (JPG / PNG)
+              </button>
+              <input type="file" id="bgUploadInput" accept="image/*" class="sr-only" />
+              <button type="button" id="resetBgBtn" class="hidden px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-100 transition">
                 الرجوع لشهادة سان جورج
               </button>
             </div>
           </div>
 
           <!-- Event Name Customization for Reuse -->
-          <div class="space-y-3 bg-amber-50/50 border border-amber-200/70 rounded-2xl p-4">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-amber-950">عنوان الفعالية في فورم الشباب (لإعادة الاستخدام):</span>
-              <button id="saveEventMetaBtn" class="px-3 py-1 rounded-lg bg-scoutNavy text-white font-bold text-[11px] hover:bg-slate-800 transition">
-                تحديث العنوان
-              </button>
-            </div>
+          <div class="space-y-2.5 bg-amber-50/50 border border-amber-200/70 rounded-2xl p-4">
+            <span class="block text-xs font-extrabold text-amber-950">عنوان الفعالية في فورم الشباب:</span>
             <input type="text" id="eventTitleInput" value="تسجيل الاسم في شهادة الشكر والتقدير" class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-xs font-bold outline-none focus:border-scoutGold" />
             <input type="text" id="eventSubInput" value="مجموعة سان جورج الكشفية بمطرانية الشهيد العظيم مارجرجس ببا" class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-xs outline-none focus:border-scoutGold" />
           </div>
@@ -344,7 +359,7 @@
           <div class="space-y-3 pt-1">
             <div class="flex items-center justify-between">
               <span class="text-xs font-extrabold text-slate-800">ضبط مكان وشكل الاسم (أو اسحب الاسم بالماوس فوق الصورة):</span>
-              <button id="centerNameXBtn" class="text-[11px] font-bold text-sky-700 hover:underline">توسيط أفقي</button>
+              <button type="button" id="centerNameXBtn" class="text-[11px] font-bold text-sky-700 hover:underline">توسيط أفقي</button>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
@@ -386,6 +401,13 @@
               </div>
             </div>
           </div>
+
+          <!-- Prominent Save Template & Position Button -->
+          <div class="pt-2 border-t border-slate-100">
+            <button type="button" id="saveTemplateBtn" class="w-full py-3.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+              <span>💾 حفظ تصميم الشهادة ومكان الاسم (Save)</span>
+            </button>
+          </div>
         </div>
 
         <!-- Right/Bottom: Live High-Res Interactive Canvas Preview (7 cols) -->
@@ -393,11 +415,16 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h3 class="font-extrabold text-slate-900 text-base">2. معاينة الشهادة المباشرة</h3>
-              <p class="text-xs text-slate-500">اسحب الاسم بالماوس أو بإصبعك لتحديد مكانه بالظبط على أي شهادة</p>
+              <p class="text-xs text-slate-500">اسحب الاسم بالماوس أو بإصبعك لتحديد مكانه ثم اضغط حفظ</p>
             </div>
-            <button id="downloadSingleBtn" class="px-4 py-2 rounded-xl bg-scoutNavy hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-sm">
-              <span>تحميل هذه الشهادة (PNG)</span>
-            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" id="saveTemplateTopBtn" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm transition shadow-sm">
+                💾 حفظ الشهادة
+              </button>
+              <button type="button" id="downloadSingleBtn" class="px-4 py-2 rounded-xl bg-scoutNavy hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-sm">
+                <span>تحميل (PNG)</span>
+              </button>
+            </div>
           </div>
 
           <div class="w-full rounded-xl overflow-hidden shadow-lg border-2 border-slate-200 bg-slate-900 relative select-none">
@@ -422,13 +449,13 @@
 
           <!-- Bulk Export Buttons -->
           <div class="flex flex-wrap items-center gap-2.5">
-            <button id="openBulkModalBtn" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition">
+            <button id="openBulkModalBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition">
               + إضافة أسماء مجمعة
             </button>
-            <button id="downloadAllZipBtn" class="px-4 py-2.5 rounded-xl bg-scoutNavy hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-1.5">
+            <button id="downloadAllZipBtn" type="button" class="px-4 py-2.5 rounded-xl bg-scoutNavy hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-1.5">
               <span>تحميل الكل صور (ZIP)</span>
             </button>
-            <button id="downloadAllPdfBtn" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-1.5">
+            <button id="downloadAllPdfBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-1.5">
               <span>تصدير PDF للطباعة</span>
             </button>
           </div>
@@ -450,7 +477,7 @@
 
           <div class="flex items-center gap-3">
             <input type="text" id="searchScoutsInput" placeholder="🔍 بحث بالاسم أو المرحلة..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm flex-1 sm:w-60 outline-none focus:border-scoutGold" />
-            <button id="clearAllScoutsBtn" class="text-xs text-red-600 hover:underline font-bold shrink-0">مسح الكل</button>
+            <button id="clearAllScoutsBtn" type="button" class="text-xs text-red-600 hover:underline font-bold shrink-0">مسح الكل</button>
           </div>
         </div>
 
@@ -489,20 +516,16 @@
 
     // =========================================================================
     // إعدادات الربط السحابي عند الرفع على GitHub Pages:
-    // إذا كنت سترفع الملف على GitHub وتريد أن تصل تسجيلات الشباب من موبايلاتهم إليك فوراً،
-    // ضع بيانات مشروعك السحابي داخل هذا الكائن (أو الصقها من زر "إعداد GitHub" بالصفحة)
     // =========================================================================
     const GITHUB_CLOUD_CONFIG = null;
 
     // ==================== STATE MANAGEMENT ====================
-    let scouts = [
-      { id: 'sample-1', name: 'كيرلس مينا جرجس', group: 'كشافة / متقدم', createdAt: Date.now() - 1000 * 60 * 18 },
-      { id: 'sample-2', name: 'مارينا عماد فوزي', group: 'مرشدات', createdAt: Date.now() - 1000 * 60 * 7 },
-      { id: 'sample-3', name: 'بيشوي عادل شنودة', group: 'جوالة', createdAt: Date.now() - 1000 * 60 * 2 }
-    ];
-    let selectedScoutId = 'sample-1';
+    let scouts = [];
+    let selectedScoutId = null;
     let editingScoutId = null;
     let customBgImage = null;
+    let customBgDataUrl = null;
+    let hasUnsavedTemplateChanges = false;
 
     let canvasW = 1414;
     let canvasH = 1000;
@@ -510,9 +533,9 @@
     let certSettings = {
       fontFamily: 'Amiri',
       fontSize: 54,
+      color: '#082436',
       nameX: 707,
-      nameY: 432,
-      color: '#082436'
+      nameY: 432
     };
 
     let eventMeta = {
@@ -527,67 +550,51 @@
     let isCloudSynced = false;
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'st-george-scout-general-certs';
 
-    // ==================== DOM REFERENCES ====================
+    // Cross-tab instant synchronization channel
+    const syncChannel = typeof BroadcastChannel !== 'undefined'
+      ? new BroadcastChannel('st_george_cert_sync_v1')
+      : null;
+
+    if (syncChannel) {
+      syncChannel.onmessage = (event) => {
+        const msg = event.data;
+        if (!msg) return;
+        if (msg.type === 'SCOUT_ADDED' && !isCloudSynced) {
+          if (!scouts.some(s => s.id === msg.scout.id)) {
+            scouts.unshift(msg.scout);
+            if (!selectedScoutId) selectedScoutId = msg.scout.id;
+            renderDashboard();
+            drawCertificate();
+            showToast(`وصل تسجيل جديد: ${msg.scout.name}`, 'info');
+          }
+        } else if (msg.type === 'TEMPLATE_SAVED' && !isCloudSynced) {
+          applySavedTemplateState(msg.templateData, false);
+        }
+      };
+    }
+
+    // ==================== DOM & CANVAS REFERENCES ====================
     const canvas = document.getElementById('certificateCanvas');
     const ctx = canvas.getContext('2d');
     canvas.width = canvasW;
     canvas.height = canvasH;
 
-    // ==================== DATE & TIME FORMATTERS ====================
-    function formatArabicTimestamp(ts) {
-      if (!ts) return 'غير محدد';
-      const d = new Date(ts);
-      try {
-        return new Intl.DateTimeFormat('ar-EG', {
-          weekday: 'short',
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true
-        }).format(d);
-      } catch (e) {
-        return d.toLocaleString('ar-EG');
-      }
-    }
-
-    function formatRelativeTime(ts) {
-      if (!ts) return '';
-      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-      if (diffSec < 60) return 'الآن';
-      const diffMin = Math.floor(diffSec / 60);
-      if (diffMin < 60) return `منذ ${diffMin} دقيقة`;
-      const diffHr = Math.floor(diffMin / 60);
-      if (diffHr < 24) return `منذ ${diffHr} ساعة`;
-      const diffDays = Math.floor(diffHr / 24);
-      return `منذ ${diffDays} يوم`;
-    }
-
-    function isToday(ts) {
-      if (!ts) return false;
-      const d = new Date(ts);
-      const now = new Date();
-      return d.getDate() === now.getDate() &&
-             d.getMonth() === now.getMonth() &&
-             d.getFullYear() === now.getFullYear();
-    }
-
-    // ==================== TOAST & MODAL HELPERS ====================
+    // ==================== UI FEEDBACK & DATE HELPERS ====================
     function showToast(message, type = 'success') {
       const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
+      if (!container) return;
+      const el = document.createElement('div');
       const colors = type === 'error'
         ? 'bg-red-600 text-white'
         : type === 'info'
-        ? 'bg-scoutNavy text-white border border-scoutGold'
-        : 'bg-emerald-700 text-white';
-      toast.className = `${colors} px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-bold text-center transition-all duration-300`;
-      toast.textContent = message;
-      container.appendChild(toast);
+          ? 'bg-scoutNavy text-white border border-scoutGold'
+          : 'bg-emerald-700 text-white';
+      el.className = `${colors} px-4 py-3 rounded-xl shadow-lg font-bold text-xs sm:text-sm text-center transition-all duration-200 pointer-events-auto`;
+      el.textContent = message;
+      container.appendChild(el);
       setTimeout(() => {
-        toast.classList.add('opacity-0', '-translate-y-2');
-        setTimeout(() => toast.remove(), 300);
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 250);
       }, 3200);
     }
 
@@ -612,18 +619,202 @@
       });
     }
 
+    function formatArabicTimestamp(ts) {
+      if (!ts) return 'غير محدد';
+      try {
+        const d = new Date(ts);
+        return d.toLocaleString('ar-EG', {
+          weekday: 'short',
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (e) {
+        return new Date(ts).toLocaleString();
+      }
+    }
+
+    function formatRelativeTime(ts) {
+      if (!ts) return '';
+      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 60) return 'الآن';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `منذ ${diffMin} دقيقة`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `منذ ${diffHr} ساعة`;
+      const diffDay = Math.floor(diffHr / 24);
+      return `منذ ${diffDay} يوم`;
+    }
+
+    function isToday(ts) {
+      if (!ts) return false;
+      const d = new Date(ts);
+      const now = new Date();
+      return d.getFullYear() === now.getFullYear() &&
+        d.getMonth() === now.getMonth() &&
+        d.getDate() === now.getDate();
+    }
+
+    function parseFirebaseConfigInput(raw) {
+      if (!raw || !raw.trim()) return null;
+      let str = raw.trim();
+      const firstBrace = str.indexOf('{');
+      const lastBrace = str.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+        str = str.slice(firstBrace, lastBrace + 1);
+      }
+      str = str.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
+      str = str.replace(/:\s*'([^']*)'/g, ': "$1"');
+      str = str.replace(/,\s*}/g, '}');
+      return JSON.parse(str);
+    }
+
     // ==================== SHARE LINK BUILDER (GITHUB PAGES COMPATIBLE) ====================
     function getYouthRegistrationUrl() {
-      const urlObj = new URL(window.location.href);
-      urlObj.searchParams.set('mode', 'register');
-      urlObj.hash = 'register';
-      return urlObj.toString();
+      try {
+        if (window.location.href.startsWith('about:') || window.location.href.startsWith('blob:')) {
+          return window.location.origin !== 'null'
+            ? `${window.location.origin}/#register`
+            : 'https://YOUR-USERNAME.github.io/YOUR-REPO/#register';
+        }
+        const urlObj = new URL(window.location.href);
+        urlObj.searchParams.set('mode', 'register');
+        urlObj.hash = 'register';
+        return urlObj.toString();
+      } catch (e) {
+        return 'https://YOUR-USERNAME.github.io/YOUR-REPO/#register';
+      }
     }
 
     function updateShareLinkDisplay() {
       const displayInput = document.getElementById('shareLinkDisplay');
       if (displayInput) {
         displayInput.value = getYouthRegistrationUrl();
+      }
+    }
+
+    // ==================== IMAGE COMPRESSION & TEMPLATE PERSISTENCE ====================
+    function markTemplateUnsaved(unsaved = true) {
+      hasUnsavedTemplateChanges = unsaved;
+      const badge = document.getElementById('unsavedTemplateBadge');
+      if (badge) {
+        if (unsaved) {
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+    }
+
+    function compressImageToDataUrl(img) {
+      const maxW = 1414;
+      const scale = img.naturalWidth > maxW ? maxW / img.naturalWidth : 1;
+      const w = Math.round(img.naturalWidth * scale);
+      const h = Math.round(img.naturalHeight * scale);
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = w;
+      tempCanvas.height = h;
+      const tCtx = tempCanvas.getContext('2d');
+      tCtx.drawImage(img, 0, 0, w, h);
+      return tempCanvas.toDataURL('image/jpeg', 0.82);
+    }
+
+    function applySavedTemplateState(data, showNotification = false) {
+      if (!data) return;
+
+      if (data.eventMeta) {
+        if (data.eventMeta.title) eventMeta.title = data.eventMeta.title;
+        if (data.eventMeta.subtitle) eventMeta.subtitle = data.eventMeta.subtitle;
+        applyEventMetaToUI();
+      }
+
+      if (data.certSettings) {
+        certSettings = { ...certSettings, ...data.certSettings };
+        document.getElementById('fontFamilySelect').value = certSettings.fontFamily;
+        document.getElementById('fontSizeRange').value = certSettings.fontSize;
+        document.getElementById('fontSizeVal').textContent = certSettings.fontSize;
+        document.getElementById('customColorPicker').value = certSettings.color;
+      }
+
+      if (data.isCustomBg && data.bgDataUrl) {
+        const img = new Image();
+        img.onload = () => {
+          customBgImage = img;
+          customBgDataUrl = data.bgDataUrl;
+          canvasW = data.canvasW || 1414;
+          canvasH = data.canvasH || Math.round(1414 * (img.naturalHeight / img.naturalWidth));
+          canvas.width = canvasW;
+          canvas.height = canvasH;
+
+          const xSlider = document.getElementById('nameXRange');
+          const ySlider = document.getElementById('nameYRange');
+          xSlider.max = canvasW - 60;
+          ySlider.max = canvasH - 40;
+          xSlider.value = certSettings.nameX;
+          ySlider.value = certSettings.nameY;
+
+          document.getElementById('kpiTemplateType').textContent = 'قالب مخصص محفوظ';
+          document.getElementById('resetBgBtn').classList.remove('hidden');
+          markTemplateUnsaved(false);
+          drawCertificate();
+          if (showNotification) showToast('تم استرجاع قالب الشهادة المحفوظ');
+        };
+        img.src = data.bgDataUrl;
+      } else {
+        customBgImage = null;
+        customBgDataUrl = null;
+        canvasW = 1414;
+        canvasH = 1000;
+        canvas.width = canvasW;
+        canvas.height = canvasH;
+        const xSlider = document.getElementById('nameXRange');
+        const ySlider = document.getElementById('nameYRange');
+        xSlider.max = 1264;
+        ySlider.max = 900;
+        xSlider.value = certSettings.nameX;
+        ySlider.value = certSettings.nameY;
+        document.getElementById('kpiTemplateType').textContent = 'شهادة سان جورج';
+        document.getElementById('resetBgBtn').classList.add('hidden');
+        markTemplateUnsaved(false);
+        drawCertificate();
+      }
+    }
+
+    async function saveActiveTemplate() {
+      const newTitle = document.getElementById('eventTitleInput').value.trim();
+      const newSub = document.getElementById('eventSubInput').value.trim();
+      if (newTitle) eventMeta.title = newTitle;
+      if (newSub) eventMeta.subtitle = newSub;
+      applyEventMetaToUI();
+
+      const payload = {
+        isCustomBg: Boolean(customBgImage && customBgDataUrl),
+        bgDataUrl: customBgImage && customBgDataUrl ? customBgDataUrl : null,
+        canvasW,
+        canvasH,
+        certSettings: { ...certSettings },
+        eventMeta: { ...eventMeta },
+        updatedAt: Date.now()
+      };
+
+      if (isCloudSynced && db && currentUser) {
+        try {
+          const tplDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'cert_config', 'active_template');
+          await setDoc(tplDocRef, payload);
+          markTemplateUnsaved(false);
+          showToast('تم حفظ تصميم الشهادة ومكان الاسم بنجاح!');
+        } catch (err) {
+          console.error('Error saving template:', err);
+          showToast('حدث خطأ أثناء حفظ الشهادة، جرب صورة أصغر حجماً', 'error');
+        }
+      } else {
+        if (syncChannel) {
+          syncChannel.postMessage({ type: 'TEMPLATE_SAVED', templateData: payload });
+        }
+        markTemplateUnsaved(false);
+        showToast('فعّل الربط السحابي (Firebase) أولاً لكي يُحفظ تصميم الشهادة بشكل دائم على GitHub', 'info');
       }
     }
 
@@ -636,16 +827,17 @@
         }
 
         if (!activeConfig || !activeConfig.apiKey) {
-          document.getElementById('syncStatusPill').textContent = '● وضع العمل المحلي (جاهز للرفع)';
+          document.getElementById('syncStatusPill').textContent = '● غير مرتبط بالسحابة';
           document.getElementById('syncStatusPill').className = 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[11px]';
+          const banner = document.getElementById('offlineSyncBanner');
+          if (banner) banner.classList.remove('hidden');
           return;
         }
 
-        const app = initializeApp(activeConfig, 'cert-platform-' + Date.now());
+        const app = initializeApp(activeConfig);
         auth = getAuth(app);
         db = getFirestore(app);
 
-        // RULE 3: Authenticate BEFORE Firestore queries
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token && !overrideConfig) {
           await signInWithCustomToken(auth, __initial_auth_token);
         } else {
@@ -654,10 +846,11 @@
         currentUser = auth.currentUser;
         if (!currentUser) return;
 
-        // RULE 1: Strict public path for shared registration list
+        const banner = document.getElementById('offlineSyncBanner');
+        if (banner) banner.classList.add('hidden');
+
         const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'scout_certificates');
 
-        // RULE 2: Simple collection query without compound orderBy/where
         onSnapshot(
           colRef,
           (snapshot) => {
@@ -678,11 +871,12 @@
                 });
               }
             });
-            // Sort newest first in dashboard
             cloudList.sort((a, b) => b.createdAt - a.createdAt);
             scouts = cloudList;
             if (scouts.length > 0 && !scouts.some(s => s.id === selectedScoutId)) {
               selectedScoutId = scouts[0].id;
+            } else if (scouts.length === 0) {
+              selectedScoutId = null;
             }
             renderDashboard();
             drawCertificate();
@@ -692,19 +886,15 @@
           }
         );
 
-        // Listen to active event metadata so youth form reflects reused events
-        const eventDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'cert_config', 'active_event');
+        const tplDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'cert_config', 'active_template');
         onSnapshot(
-          eventDocRef,
+          tplDocRef,
           (docSnap) => {
             if (docSnap.exists()) {
-              const data = docSnap.data();
-              if (data.title) eventMeta.title = data.title;
-              if (data.subtitle) eventMeta.subtitle = data.subtitle;
-              applyEventMetaToUI();
+              applySavedTemplateState(docSnap.data(), false);
             }
           },
-          (err) => console.warn('Event meta listener:', err)
+          (err) => console.warn('Template listener:', err)
         );
       } catch (err) {
         console.warn('Standalone mode active:', err);
@@ -736,13 +926,17 @@
           return true;
         } catch (err) {
           console.error('Error adding to cloud:', err);
-          showToast('حدث خطأ أثناء الحفظ، حاول مرة أخرى', 'error');
+          showToast('حدث خطأ أثناء الحفظ، تأكد من تفعيل Firestore Test Mode', 'error');
           return false;
         }
       } else {
         const newId = 'local-' + nowTs + '-' + Math.random().toString(36).slice(2, 6);
-        scouts.unshift({ id: newId, name: cleanName, group: group.trim() || 'كشافة / خدمة', createdAt: nowTs });
+        const newRecord = { id: newId, name: cleanName, group: group.trim() || 'كشافة / خدمة', createdAt: nowTs };
+        scouts.unshift(newRecord);
         selectedScoutId = newId;
+        if (syncChannel) {
+          syncChannel.postMessage({ type: 'SCOUT_ADDED', scout: newRecord });
+        }
         renderDashboard();
         drawCertificate();
         return true;
@@ -753,7 +947,7 @@
       const cleanName = newName.trim();
       if (!cleanName) return;
 
-      if (isCloudSynced && db && currentUser && !id.startsWith('sample-') && !id.startsWith('local-')) {
+      if (isCloudSynced && db && currentUser && !id.startsWith('local-')) {
         try {
           const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'scout_certificates', id);
           await updateDoc(docRef, {
@@ -778,7 +972,7 @@
     }
 
     async function deleteScoutRecord(id) {
-      if (isCloudSynced && db && currentUser && !id.startsWith('sample-') && !id.startsWith('local-')) {
+      if (isCloudSynced && db && currentUser && !id.startsWith('local-')) {
         try {
           const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'scout_certificates', id);
           await deleteDoc(docRef);
@@ -799,107 +993,107 @@
     }
 
     // ==================== CERTIFICATE VECTOR & CUSTOM IMAGE RENDERER ====================
-    function drawCornerOrnament(ctx, cx, cy, scaleX, scaleY) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.scale(scaleX, scaleY);
+    function drawCornerOrnament(c, cx, cy, scaleX, scaleY) {
+      c.save();
+      c.translate(cx, cy);
+      c.scale(scaleX, scaleY);
 
-      ctx.strokeStyle = '#D4AF37';
-      ctx.fillStyle = '#D4AF37';
-      ctx.lineWidth = 2.6;
+      c.strokeStyle = '#D4AF37';
+      c.fillStyle = '#D4AF37';
+      c.lineWidth = 2.6;
 
-      ctx.beginPath();
-      ctx.moveTo(0, 125);
-      ctx.bezierCurveTo(10, 65, 55, 20, 125, 0);
-      ctx.stroke();
+      c.beginPath();
+      c.moveTo(0, 125);
+      c.bezierCurveTo(10, 65, 55, 20, 125, 0);
+      c.stroke();
 
-      ctx.beginPath();
-      ctx.moveTo(22, 95);
-      ctx.bezierCurveTo(5, 55, 45, 35, 58, 58);
-      ctx.bezierCurveTo(68, 74, 45, 86, 42, 70);
-      ctx.stroke();
+      c.beginPath();
+      c.moveTo(22, 95);
+      c.bezierCurveTo(5, 55, 45, 35, 58, 58);
+      c.bezierCurveTo(68, 74, 45, 86, 42, 70);
+      c.stroke();
 
-      ctx.beginPath();
-      ctx.moveTo(95, 22);
-      ctx.bezierCurveTo(55, 5, 35, 45, 58, 58);
-      ctx.bezierCurveTo(74, 68, 86, 45, 70, 42);
-      ctx.stroke();
+      c.beginPath();
+      c.moveTo(95, 22);
+      c.bezierCurveTo(55, 5, 35, 45, 58, 58);
+      c.bezierCurveTo(74, 68, 86, 45, 70, 42);
+      c.stroke();
 
-      ctx.beginPath();
-      ctx.moveTo(12, 138);
-      ctx.bezierCurveTo(35, 138, 45, 112, 26, 108);
-      ctx.stroke();
+      c.beginPath();
+      c.moveTo(12, 138);
+      c.bezierCurveTo(35, 138, 45, 112, 26, 108);
+      c.stroke();
 
-      ctx.beginPath();
-      ctx.moveTo(138, 12);
-      ctx.bezierCurveTo(138, 35, 112, 45, 108, 26);
-      ctx.stroke();
+      c.beginPath();
+      c.moveTo(138, 12);
+      c.bezierCurveTo(138, 35, 112, 45, 108, 26);
+      c.stroke();
 
-      ctx.beginPath();
-      ctx.ellipse(24, 24, 11, 5, Math.PI / 4, 0, Math.PI * 2);
-      ctx.fill();
+      c.beginPath();
+      c.ellipse(24, 24, 11, 5, Math.PI / 4, 0, Math.PI * 2);
+      c.fill();
 
-      ctx.beginPath();
-      ctx.ellipse(44, 14, 8, 3.5, 0.2, 0, Math.PI * 2);
-      ctx.fill();
+      c.beginPath();
+      c.ellipse(44, 14, 8, 3.5, 0.2, 0, Math.PI * 2);
+      c.fill();
 
-      ctx.beginPath();
-      ctx.ellipse(14, 44, 8, 3.5, Math.PI / 2 - 0.2, 0, Math.PI * 2);
-      ctx.fill();
+      c.beginPath();
+      c.ellipse(14, 44, 8, 3.5, Math.PI / 2 - 0.2, 0, Math.PI * 2);
+      c.fill();
 
-      ctx.restore();
+      c.restore();
     }
 
-    function drawScoutFleurDeLis(ctx, cx, cy) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.fillStyle = '#1E293B';
-      ctx.strokeStyle = '#1E293B';
+    function drawScoutFleurDeLis(c, cx, cy) {
+      c.save();
+      c.translate(cx, cy);
+      c.fillStyle = '#1E293B';
+      c.strokeStyle = '#1E293B';
 
-      ctx.beginPath();
-      ctx.moveTo(0, -48);
-      ctx.bezierCurveTo(16, -24, 16, 4, 0, 22);
-      ctx.bezierCurveTo(-16, 4, -16, -24, 0, -48);
-      ctx.fill();
+      c.beginPath();
+      c.moveTo(0, -48);
+      c.bezierCurveTo(16, -24, 16, 4, 0, 22);
+      c.bezierCurveTo(-16, 4, -16, -24, 0, -48);
+      c.fill();
 
-      ctx.beginPath();
-      ctx.moveTo(-4, 14);
-      ctx.bezierCurveTo(-24, -10, -48, -4, -40, 20);
-      ctx.bezierCurveTo(-34, 34, -14, 26, -6, 18);
-      ctx.fill();
+      c.beginPath();
+      c.moveTo(-4, 14);
+      c.bezierCurveTo(-24, -10, -48, -4, -40, 20);
+      c.bezierCurveTo(-34, 34, -14, 26, -6, 18);
+      c.fill();
 
-      ctx.beginPath();
-      ctx.moveTo(4, 14);
-      ctx.bezierCurveTo(24, -10, 48, -4, 40, 20);
-      ctx.bezierCurveTo(34, 34, 14, 26, 6, 18);
-      ctx.fill();
+      c.beginPath();
+      c.moveTo(4, 14);
+      c.bezierCurveTo(24, -10, 48, -4, 40, 20);
+      c.bezierCurveTo(34, 34, 14, 26, 6, 18);
+      c.fill();
 
-      ctx.fillRect(-26, 16, 52, 5);
+      c.fillRect(-26, 16, 52, 5);
 
-      ctx.beginPath();
-      ctx.moveTo(0, 21);
-      ctx.lineTo(0, 44);
-      ctx.moveTo(-6, 21);
-      ctx.quadraticCurveTo(-12, 36, -20, 40);
-      ctx.moveTo(6, 21);
-      ctx.quadraticCurveTo(12, 36, 20, 40);
-      ctx.lineWidth = 3;
-      ctx.stroke();
+      c.beginPath();
+      c.moveTo(0, 21);
+      c.lineTo(0, 44);
+      c.moveTo(-6, 21);
+      c.quadraticCurveTo(-12, 36, -20, 40);
+      c.moveTo(6, 21);
+      c.quadraticCurveTo(12, 36, 20, 40);
+      c.lineWidth = 3;
+      c.stroke();
 
-      ctx.font = 'bold 14px Cairo, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('S', -25, 11);
-      ctx.fillText('G', 25, 11);
+      c.font = 'bold 14px Cairo, sans-serif';
+      c.textAlign = 'center';
+      c.fillText('S', -25, 11);
+      c.fillText('G', 25, 11);
 
-      ctx.font = 'bold 12px Cairo, sans-serif';
-      ctx.fillText('Saint George Scout   •   كشافة سان جورج', 0, -56);
+      c.font = 'bold 12px Cairo, sans-serif';
+      c.fillText('Saint George Scout   •   كشافة سان جورج', 0, -56);
 
-      ctx.font = 'bold 15px Cairo, sans-serif';
-      ctx.fillText('مطرانية ببا و الفشن و سمسطا', 0, 68);
-      ctx.font = 'bold 14px Cairo, sans-serif';
-      ctx.fillText('كنيسة الشهيد العظيم مارجرجس ببا', 0, 90);
+      c.font = 'bold 15px Cairo, sans-serif';
+      c.fillText('مطرانية ببا و الفشن و سمسطا', 0, 68);
+      c.font = 'bold 14px Cairo, sans-serif';
+      c.fillText('كنيسة الشهيد العظيم مارجرجس ببا', 0, 90);
 
-      ctx.restore();
+      c.restore();
     }
 
     function drawCertificateOnCanvas(targetCanvas, scoutNameToRender) {
@@ -907,10 +1101,8 @@
       c.clearRect(0, 0, canvasW, canvasH);
 
       if (customBgImage) {
-        // Draw any user-uploaded certificate template at full native aspect ratio
         c.drawImage(customBgImage, 0, 0, canvasW, canvasH);
       } else {
-        // Default St-George Scout Tram Certificate
         c.fillStyle = '#082436';
         c.fillRect(0, 0, canvasW, canvasH);
 
@@ -995,7 +1187,6 @@
         c.fillText('اسقف ببا و الفشن و سمسطا', canvasW - 360, 822);
       }
 
-      // Render Scout Name at exact (nameX, nameY)
       if (scoutNameToRender) {
         c.save();
         c.direction = 'rtl';
@@ -1028,6 +1219,7 @@
       certSettings.nameY = y;
       document.getElementById('nameXRange').value = x;
       document.getElementById('nameYRange').value = y;
+      markTemplateUnsaved(true);
       drawCertificate();
     }
 
@@ -1068,7 +1260,6 @@
       const tbody = document.getElementById('dashboardTableBody');
       const queryStr = document.getElementById('searchScoutsInput').value.trim().toLowerCase();
 
-      // Update KPI Cards & Badges
       document.getElementById('headerCountBadge').textContent = scouts.length;
       document.getElementById('kpiTotalCount').textContent = scouts.length;
       const todayCount = scouts.filter(s => isToday(s.createdAt)).length;
@@ -1364,26 +1555,11 @@
       scoutNameInput.focus();
     });
 
-    // Save Event Title Metadata for Reusable Campaigns
-    document.getElementById('saveEventMetaBtn').addEventListener('click', async () => {
-      const newTitle = document.getElementById('eventTitleInput').value.trim();
-      const newSub = document.getElementById('eventSubInput').value.trim();
-      if (!newTitle) return;
-
-      eventMeta.title = newTitle;
-      eventMeta.subtitle = newSub;
-      applyEventMetaToUI();
-
-      if (isCloudSynced && db && currentUser) {
-        try {
-          const eventDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'cert_config', 'active_event');
-          await setDoc(eventDocRef, { title: newTitle, subtitle: newSub, updatedAt: Date.now() });
-        } catch (err) {
-          console.warn('Could not sync event title:', err);
-        }
-      }
-      showToast('تم تحديث عنوان الفعالية في رابط التسجيل!');
-    });
+    // Save Certificate Template, Coordinates & Event Title
+    document.getElementById('saveTemplateBtn').addEventListener('click', saveActiveTemplate);
+    document.getElementById('saveTemplateTopBtn').addEventListener('click', saveActiveTemplate);
+    document.getElementById('eventTitleInput').addEventListener('input', () => markTemplateUnsaved(true));
+    document.getElementById('eventSubInput').addEventListener('input', () => markTemplateUnsaved(true));
 
     // Edit Name Modal
     const closeEditModal = () => {
@@ -1469,6 +1645,13 @@
       githubModal.classList.remove('hidden');
       githubModal.classList.add('flex');
     });
+    const bannerGithubBtn = document.getElementById('bannerOpenGithubBtn');
+    if (bannerGithubBtn) {
+      bannerGithubBtn.addEventListener('click', () => {
+        githubModal.classList.remove('hidden');
+        githubModal.classList.add('flex');
+      });
+    }
     const closeGithubModal = () => {
       githubModal.classList.add('hidden');
       githubModal.classList.remove('flex');
@@ -1479,16 +1662,40 @@
     document.getElementById('connectCustomCloudBtn').addEventListener('click', async () => {
       try {
         const raw = document.getElementById('cloudConfigInput').value.trim();
-        const parsed = JSON.parse(raw);
-        if (!parsed.apiKey || !parsed.projectId) {
-          showToast('تأكد من لصق كود الإعدادات الصحيح', 'error');
+        const parsed = parseFirebaseConfigInput(raw);
+        if (!parsed || !parsed.apiKey || !parsed.projectId) {
+          showToast('تأكد من لصق كود إعدادات Firebase الصحيح', 'error');
           return;
         }
         await initCloudSync(parsed);
         showToast('تم تفعيل الربط السحابي بنجاح!');
-        closeGithubModal();
       } catch (e) {
-        showToast('صيغة JSON غير صحيحة، تأكد من نسخ الأقواس كاملة', 'error');
+        showToast('صيغة الكود غير صحيحة، انسخ كود firebaseConfig كاملاً', 'error');
+      }
+    });
+
+    document.getElementById('downloadConfiguredHtmlBtn').addEventListener('click', () => {
+      try {
+        const raw = document.getElementById('cloudConfigInput').value.trim();
+        const parsed = parseFirebaseConfigInput(raw);
+        if (!parsed || !parsed.apiKey || !parsed.projectId) {
+          showToast('الصق كود إعدادات Firebase في المربع أعلاه أولاً', 'error');
+          return;
+        }
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML.replace(
+          'const GITHUB_CLOUD_CONFIG = null;',
+          `const GITHUB_CLOUD_CONFIG = ${JSON.stringify(parsed)};`
+        );
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل ملف index.html جاهزاً للرفع على GitHub!');
+      } catch (e) {
+        showToast('تأكد من لصق كود إعدادات Firebase صحيح أولاً', 'error');
       }
     });
 
@@ -1519,24 +1726,29 @@
     // Typography & Coordinate Controls
     document.getElementById('fontFamilySelect').addEventListener('change', (e) => {
       certSettings.fontFamily = e.target.value;
+      markTemplateUnsaved(true);
       drawCertificate();
     });
     document.getElementById('fontSizeRange').addEventListener('input', (e) => {
       certSettings.fontSize = Number(e.target.value);
       document.getElementById('fontSizeVal').textContent = certSettings.fontSize;
+      markTemplateUnsaved(true);
       drawCertificate();
     });
     document.getElementById('nameXRange').addEventListener('input', (e) => {
       certSettings.nameX = Number(e.target.value);
+      markTemplateUnsaved(true);
       drawCertificate();
     });
     document.getElementById('nameYRange').addEventListener('input', (e) => {
       certSettings.nameY = Number(e.target.value);
+      markTemplateUnsaved(true);
       drawCertificate();
     });
     document.getElementById('centerNameXBtn').addEventListener('click', () => {
       certSettings.nameX = Math.round(canvasW / 2);
       document.getElementById('nameXRange').value = certSettings.nameX;
+      markTemplateUnsaved(true);
       drawCertificate();
     });
 
@@ -1546,25 +1758,33 @@
         btn.classList.add('ring-2', 'ring-offset-2', 'ring-scoutGold');
         certSettings.color = btn.dataset.color;
         document.getElementById('customColorPicker').value = certSettings.color;
+        markTemplateUnsaved(true);
         drawCertificate();
       });
     });
 
     document.getElementById('customColorPicker').addEventListener('input', (e) => {
       certSettings.color = e.target.value;
+      markTemplateUnsaved(true);
       drawCertificate();
     });
 
-    // Upload ANY Custom Certificate Template Image (General Purpose)
-    document.getElementById('bgUploadInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
+    // Reliable Upload Trigger & Handler for ANY Custom Certificate Image
+    const bgUploadInput = document.getElementById('bgUploadInput');
+    document.getElementById('triggerBgUploadBtn').addEventListener('click', () => {
+      bgUploadInput.value = '';
+      bgUploadInput.click();
+    });
+
+    bgUploadInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
           customBgImage = img;
-          // Adapt canvas dimensions proportionally to any uploaded certificate image
+          customBgDataUrl = compressImageToDataUrl(img);
           const targetWidth = 1414;
           const ratio = img.naturalHeight / img.naturalWidth;
           canvasW = targetWidth;
@@ -1572,7 +1792,6 @@
           canvas.width = canvasW;
           canvas.height = canvasH;
 
-          // Update sliders max & center name automatically
           const xSlider = document.getElementById('nameXRange');
           const ySlider = document.getElementById('nameYRange');
           xSlider.max = canvasW - 60;
@@ -1582,10 +1801,11 @@
           xSlider.value = certSettings.nameX;
           ySlider.value = certSettings.nameY;
 
-          document.getElementById('kpiTemplateType').textContent = 'قالب مخصص مرفوع';
+          document.getElementById('kpiTemplateType').textContent = 'قالب مخصص (غير محفوظ)';
           document.getElementById('resetBgBtn').classList.remove('hidden');
+          markTemplateUnsaved(true);
           drawCertificate();
-          showToast('تم تحميل قالب الشهادة الجديد! اسحب الاسم لتحديد مكانه');
+          showToast('تم رفع الشهادة! اسحب الاسم لمكانه ثم اضغط "حفظ تصميم الشهادة"', 'info');
         };
         img.src = ev.target.result;
       };
@@ -1594,7 +1814,8 @@
 
     document.getElementById('resetBgBtn').addEventListener('click', () => {
       customBgImage = null;
-      document.getElementById('bgUploadInput').value = '';
+      customBgDataUrl = null;
+      bgUploadInput.value = '';
       canvasW = 1414;
       canvasH = 1000;
       canvas.width = canvasW;
@@ -1607,8 +1828,9 @@
       document.getElementById('nameYRange').value = 432;
       document.getElementById('kpiTemplateType').textContent = 'شهادة سان جورج';
       document.getElementById('resetBgBtn').classList.add('hidden');
+      markTemplateUnsaved(true);
       drawCertificate();
-      showToast('تمت استعادة شهادة سان جورج الافتراضية');
+      showToast('تمت استعادة شهادة سان جورج — اضغط حفظ لتثبيتها', 'info');
     });
 
     // ==================== INITIALIZATION ON LOAD ====================
@@ -1619,7 +1841,6 @@
 
       updateShareLinkDisplay();
 
-      // Support both ?mode=register and #register for GitHub Pages links
       const params = new URLSearchParams(window.location.search);
       const isRegisterRoute = params.get('mode') === 'register' || window.location.hash === '#register';
       if (isRegisterRoute) {
