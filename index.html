@@ -127,9 +127,6 @@
             <button id="connectCustomCloudBtn" type="button" class="px-4 py-2.5 rounded-xl bg-scoutNavy hover:bg-slate-800 text-white font-bold text-xs transition">
               تفعيل الربط الآن
             </button>
-            <button id="downloadConfiguredHtmlBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition shadow">
-              ⬇️ تحميل ملف index.html جاهز للرفع على GitHub
-            </button>
           </div>
         </div>
       </div>
@@ -2066,28 +2063,6 @@
       }
     });
 
-    document.getElementById('downloadConfiguredHtmlBtn').addEventListener('click', () => {
-      try {
-        const raw = document.getElementById('cloudConfigInput').value.trim();
-        const parsed = parseFirebaseConfigInput(raw);
-        const configToEmbed = parsed && parsed.apiKey ? parsed : GITHUB_CLOUD_CONFIG;
-        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML.replace(
-          /const GITHUB_CLOUD_CONFIG = \{[\s\S]*?\};/,
-          `const GITHUB_CLOUD_CONFIG = ${JSON.stringify(configToEmbed)};`
-        );
-        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('تم تحميل ملف index.html جاهزاً للرفع على GitHub!');
-      } catch (e) {
-        showToast('حدث خطأ أثناء تجهيز الملف', 'error');
-      }
-    });
-
     // Search & Clear List
     document.getElementById('searchScoutsInput').addEventListener('input', renderDashboard);
     document.getElementById('clearAllScoutsBtn').addEventListener('click', async () => {
@@ -2223,11 +2198,7 @@
     });
 
     // ==================== INITIALIZATION ON LOAD ====================
-    window.addEventListener('load', async () => {
-      if (document.fonts && document.fonts.ready) {
-        await document.fonts.ready;
-      }
-
+    function bootstrapApp() {
       updateShareLinkDisplay();
       updateTemplateEditorUI();
 
@@ -2243,7 +2214,19 @@
       renderDashboard();
       drawCertificate();
       initCloudSync();
-    });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          drawCertificate();
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
 
     window.addEventListener('hashchange', () => {
       const params = new URLSearchParams(window.location.search);
