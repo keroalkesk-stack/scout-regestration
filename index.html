@@ -165,12 +165,69 @@
         <button id="tabRegisterBtn" type="button" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-200 hover:text-white">
           معاينة فورم الشباب
         </button>
+        <button id="lockDashboardBtn" type="button" title="قفل لوحة التحكم" class="hidden px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-red-600/90 hover:bg-red-600 text-white">
+          🔒 قفل
+        </button>
       </nav>
     </div>
   </header>
 
   <!-- Main Content Container -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+    <!-- ==================== VIEW 0: ADMIN PASSWORD LOCK SCREEN ==================== -->
+    <section id="adminLockView" class="hidden max-w-md mx-auto py-8">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-scoutNavy text-center px-6 py-7 border-b-4 border-scoutGold">
+          <div class="w-14 h-14 rounded-2xl bg-scoutGold/20 border-2 border-scoutGold text-scoutGold flex items-center justify-center mx-auto mb-3 text-2xl shadow">
+            🔒
+          </div>
+          <h2 class="text-xl font-extrabold text-white mb-1">منطقة القادة والمسؤولين</h2>
+          <p class="text-xs text-slate-300">أدخل كلمة المرور للدخول إلى لوحة التحكم وإدارة الشهادات</p>
+        </div>
+
+        <form id="adminUnlockForm" class="p-6 sm:p-7 space-y-4">
+          <div>
+            <label for="adminPasswordInput" class="block text-xs font-bold text-slate-700 mb-2">
+              كلمة المرور
+            </label>
+            <div class="relative">
+              <input
+                type="password"
+                id="adminPasswordInput"
+                inputmode="numeric"
+                autocomplete="off"
+                required
+                placeholder="••••••••"
+                dir="ltr"
+                class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-scoutGold focus:ring-4 focus:ring-scoutGold/20 outline-none text-center text-xl font-extrabold tracking-widest text-slate-900 transition"
+              />
+              <button
+                type="button"
+                id="toggleAdminPwdBtn"
+                class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-2 py-1"
+              >
+                إظهار
+              </button>
+            </div>
+            <p id="adminLockError" class="hidden text-xs font-bold text-red-600 mt-2 text-center">
+              ❌ كلمة المرور غير صحيحة، حاول مرة أخرى
+            </p>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-scoutNavy hover:bg-slate-800 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+            <span>فتح لوحة التحكم</span>
+            <span>🔓</span>
+          </button>
+
+          <div class="pt-3 border-t border-slate-100 text-center">
+            <button type="button" id="goToYouthFormFromLockBtn" class="text-xs font-bold text-sky-700 hover:underline">
+              هل أنت من الشباب وتريد تسجيل اسمك؟ اضغط هنا لفورم التسجيل
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
 
     <!-- ==================== VIEW 1: PUBLIC YOUTH REGISTRATION PORTAL ==================== -->
     <section id="registerView" class="hidden max-w-xl mx-auto py-2">
@@ -277,7 +334,7 @@
     </section>
 
     <!-- ==================== VIEW 2: LEADER DASHBOARD & CERTIFICATE STUDIO ==================== -->
-    <section id="adminView" class="space-y-6">
+    <section id="adminView" class="hidden space-y-6">
 
       <!-- Cloud Sync Warning Banner (shown only if hosted externally without cloud config) -->
       <div id="offlineSyncBanner" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -599,6 +656,8 @@
     };
 
     // ==================== STATE MANAGEMENT ====================
+    const ADMIN_PASSCODE = '22101970';
+    let isAdminUnlocked = false;
     let scouts = [];
     let selectedScoutId = null;
     let editingScoutId = null;
@@ -1767,25 +1826,84 @@
     function switchTab(mode) {
       const adminView = document.getElementById('adminView');
       const registerView = document.getElementById('registerView');
+      const adminLockView = document.getElementById('adminLockView');
       const tabAdminBtn = document.getElementById('tabAdminBtn');
       const tabRegisterBtn = document.getElementById('tabRegisterBtn');
+      const lockBtn = document.getElementById('lockDashboardBtn');
 
       if (mode === 'register') {
         adminView.classList.add('hidden');
+        adminLockView.classList.add('hidden');
         registerView.classList.remove('hidden');
         tabRegisterBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-scoutGold text-scoutNavy shadow';
         tabAdminBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-200 hover:text-white';
       } else {
         registerView.classList.add('hidden');
-        adminView.classList.remove('hidden');
         tabAdminBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-scoutGold text-scoutNavy shadow';
         tabRegisterBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-200 hover:text-white';
+
+        if (!isAdminUnlocked) {
+          adminView.classList.add('hidden');
+          adminLockView.classList.remove('hidden');
+          if (lockBtn) lockBtn.classList.add('hidden');
+          const pwdInput = document.getElementById('adminPasswordInput');
+          const errEl = document.getElementById('adminLockError');
+          if (errEl) errEl.classList.add('hidden');
+          if (pwdInput) {
+            pwdInput.value = '';
+            setTimeout(() => pwdInput.focus(), 50);
+          }
+          return;
+        }
+
+        adminLockView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        if (lockBtn) lockBtn.classList.remove('hidden');
         drawCertificate();
       }
     }
 
     document.getElementById('tabAdminBtn').addEventListener('click', () => switchTab('admin'));
     document.getElementById('tabRegisterBtn').addEventListener('click', () => switchTab('register'));
+
+    document.getElementById('adminUnlockForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pwdInput = document.getElementById('adminPasswordInput');
+      const errEl = document.getElementById('adminLockError');
+      if (pwdInput.value.trim() === ADMIN_PASSCODE) {
+        isAdminUnlocked = true;
+        pwdInput.value = '';
+        errEl.classList.add('hidden');
+        switchTab('admin');
+        showToast('تم فتح لوحة التحكم بنجاح!');
+      } else {
+        errEl.classList.remove('hidden');
+        pwdInput.value = '';
+        pwdInput.focus();
+        showToast('كلمة المرور غير صحيحة', 'error');
+      }
+    });
+
+    document.getElementById('toggleAdminPwdBtn').addEventListener('click', (e) => {
+      const pwdInput = document.getElementById('adminPasswordInput');
+      if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+        e.target.textContent = 'إخفاء';
+      } else {
+        pwdInput.type = 'password';
+        e.target.textContent = 'إظهار';
+      }
+    });
+
+    document.getElementById('lockDashboardBtn').addEventListener('click', () => {
+      isAdminUnlocked = false;
+      switchTab('admin');
+      showToast('تم قفل لوحة التحكم', 'info');
+    });
+
+    document.getElementById('goToYouthFormFromLockBtn').addEventListener('click', () => {
+      switchTab('register');
+    });
 
     // Youth Registration Form
     const scoutNameInput = document.getElementById('scoutNameInput');
@@ -2118,11 +2236,22 @@
       if (isRegisterRoute) {
         switchTab('register');
         document.getElementById('navTabs').classList.add('hidden');
+      } else {
+        switchTab('admin');
       }
 
       renderDashboard();
       drawCertificate();
       initCloudSync();
+    });
+
+    window.addEventListener('hashchange', () => {
+      const params = new URLSearchParams(window.location.search);
+      const isRegisterRoute = params.get('mode') === 'register' || window.location.hash === '#register';
+      if (!isRegisterRoute && !isAdminUnlocked) {
+        document.getElementById('navTabs').classList.remove('hidden');
+        switchTab('admin');
+      }
     });
   </script>
 </body>
